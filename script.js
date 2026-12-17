@@ -55,7 +55,7 @@
         { code: 'BGN', symbol: 'лв.', name: { en: 'Bulgarian Lev', bg: 'Български лев' } },
     ];
 
-    const CHART = { height: 360, margin: { top: 12, right: 16, bottom: 34, left: 48 }, pad: 0.1 };
+    const CHART = { margin: { top: 12, right: 16, bottom: 34, left: 48 }, pad: 0.1 };
 
     const $ = (id) => document.getElementById(id);
     const els = {
@@ -213,11 +213,12 @@
     function renderChart() {
         const host = els.chart;
         const width = host.clientWidth;
-        if (!width) return;
+        const height = host.clientHeight;
+        if (!width || !height) return;
 
         const { top, right, bottom, left } = CHART.margin;
         const innerW = width - left - right;
-        const innerH = CHART.height - top - bottom;
+        const innerH = height - top - bottom;
         const max = Math.max(state.prospects, 1);
         const n = state.months;
         const step = innerH / (n - CHART.pad + 2 * CHART.pad);
@@ -225,7 +226,7 @@
         const offset = top + CHART.pad * step;
         const x = (v) => left + (v / max) * innerW;
         const data = monthData();
-        const people = t('people');
+        const people = width < 480 ? '' : ` ${t('people')}`;
 
         let grid = '';
         let xAxis = '';
@@ -233,7 +234,7 @@
             const px = x(v).toFixed(2);
             grid += `<line x1="${px}" x2="${px}" y1="${top}" y2="${top + innerH}"/>`;
             xAxis += `<line x1="${px}" x2="${px}" y1="${top + innerH}" y2="${top + innerH + 5}"/>` +
-                `<text x="${px}" y="${top + innerH + 17}" text-anchor="middle">${v} ${people}</text>`;
+                `<text x="${px}" y="${top + innerH + 17}" text-anchor="middle">${v}${people}</text>`;
         });
 
         let yAxis = '';
@@ -251,7 +252,7 @@
         });
 
         const titleY = top + innerH / 2;
-        const svg = `<svg width="${width}" height="${CHART.height}" viewBox="0 0 ${width} ${CHART.height}" aria-hidden="true">` +
+        const svg = `<svg width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" aria-hidden="true">` +
             `<g class="grid">${grid}</g>` +
             `<g class="axis"><line x1="${left}" x2="${left}" y1="${top}" y2="${top + innerH}"/>` +
             `<line x1="${left}" x2="${left + innerW}" y1="${top + innerH}" y2="${top + innerH}"/>${yAxis}${xAxis}</g>` +
