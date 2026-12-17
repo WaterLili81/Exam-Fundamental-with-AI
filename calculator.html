@@ -124,14 +124,20 @@
             <section class="panel rates">
                 <div class="rate">
                     <label class="label" for="leadRate" data-i18n="leadRate">Lead Response Rate</label>
-                    <input type="range" id="leadRate" min="1" max="100" step="0.01" value="40">
-                    <output class="rate-value" id="leadRateValue" for="leadRate">40.00%</output>
+                    <div class="slider">
+                        <output class="bubble" id="leadRateValue" for="leadRate">40.00%</output>
+                        <input type="range" id="leadRate" min="1" max="100" step="0.01" value="40">
+                        <div class="scale"><span>1%</span><span>100%</span></div>
+                    </div>
                 </div>
 
                 <div class="rate">
                     <label class="label" for="prospectRate" data-i18n="prospectRate">Prospect Response Rate</label>
-                    <input type="range" id="prospectRate" min="1" max="100" step="0.01" value="20">
-                    <output class="rate-value" id="prospectRateValue" for="prospectRate">20.00%</output>
+                    <div class="slider">
+                        <output class="bubble" id="prospectRateValue" for="prospectRate">20.00%</output>
+                        <input type="range" id="prospectRate" min="1" max="100" step="0.01" value="20">
+                        <div class="scale"><span>1%</span><span>100%</span></div>
+                    </div>
                 </div>
             </section>
         </main>
