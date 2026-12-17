@@ -4,9 +4,89 @@
     const LANGS = {
         en: { label: 'English' },
         bg: { label: 'Български' },
+        de: { label: 'Deutsch' },
+        es: { label: 'Español' },
+        fr: { label: 'Français' },
+        it: { label: 'Italiano' },
+        ru: { label: 'Русский' },
     };
 
     const STRINGS = {
+        de: {
+            language: 'Sprache',
+            currency: 'Währung',
+            campaignStart: 'Kampagnenstart',
+            campaignEnd: 'Kampagnenende',
+            totalRevenue: 'Gesamtumsatz',
+            avgOrderValue: 'Durchschn. Bestellwert',
+            prospects: 'Kontakte',
+            leads: 'Potenzielle Kunden',
+            customers: 'Kunden',
+            leadRate: 'Antwortquote potenzielle Kunden',
+            prospectRate: 'Antwortquote Kontakte',
+            month: 'Monat',
+            count: 'Anzahl Personen',
+        },
+        es: {
+            language: 'Idioma',
+            currency: 'Moneda',
+            campaignStart: 'Inicio de campaña',
+            campaignEnd: 'Fin de campaña',
+            totalRevenue: 'Ingresos totales',
+            avgOrderValue: 'Valor medio del pedido',
+            prospects: 'Contactos',
+            leads: 'Clientes potenciales',
+            customers: 'Clientes',
+            leadRate: 'Tasa de respuesta de clientes potenciales',
+            prospectRate: 'Tasa de respuesta de contactos',
+            month: 'Mes',
+            count: 'Número de personas',
+        },
+        fr: {
+            language: 'Langue',
+            currency: 'Devise',
+            campaignStart: 'Début de la campagne',
+            campaignEnd: 'Fin de la campagne',
+            totalRevenue: "Chiffre d'affaires total",
+            avgOrderValue: 'Panier moyen',
+            prospects: 'Prospects',
+            leads: 'Leads',
+            customers: 'Clients',
+            leadRate: 'Taux de réponse des leads',
+            prospectRate: 'Taux de réponse des prospects',
+            month: 'Mois',
+            count: 'Nombre de personnes',
+        },
+        it: {
+            language: 'Lingua',
+            currency: 'Valuta',
+            campaignStart: 'Inizio campagna',
+            campaignEnd: 'Fine campagna',
+            totalRevenue: 'Fatturato totale',
+            avgOrderValue: 'Valore medio ordine',
+            prospects: 'Contatti',
+            leads: 'Potenziali clienti',
+            customers: 'Clienti',
+            leadRate: 'Tasso di risposta dei potenziali clienti',
+            prospectRate: 'Tasso di risposta dei contatti',
+            month: 'Mese',
+            count: 'Numero di persone',
+        },
+        ru: {
+            language: 'Язык',
+            currency: 'Валюта',
+            campaignStart: 'Начало кампании',
+            campaignEnd: 'Конец кампании',
+            totalRevenue: 'Общий оборот',
+            avgOrderValue: 'Средний чек',
+            prospects: 'Контакты',
+            leads: 'Потенциальные клиенты',
+            customers: 'Клиенты',
+            leadRate: 'Процент ответов от потенциальных клиентов',
+            prospectRate: 'Процент ответов от контактов',
+            month: 'Месяц',
+            count: 'Количество человек',
+        },
         en: {
             language: 'Language',
             currency: 'Currency',
@@ -40,17 +120,34 @@
     };
 
     const MONTH_NAMES = {
+        de: ['Jan', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'],
+        es: ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sept', 'oct', 'nov', 'dic'],
+        fr: ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'],
+        it: ['gen', 'feb', 'mar', 'apr', 'mag', 'giu', 'lug', 'ago', 'set', 'ott', 'nov', 'dic'],
+        ru: ['янв', 'фев', 'мар', 'апр', 'май', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'],
         en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
         bg: ['Яну', 'Фев', 'Мар', 'Апр', 'Май', 'Юни', 'Юли', 'Авг', 'Сеп', 'Окт', 'Ное', 'Дек'],
     };
 
-    const NUMBER_LOCALE = { en: 'en-US', bg: 'bg-BG' };
+    const NUMBER_LOCALE = { en: 'en-US', bg: 'bg-BG', de: 'de-DE', es: 'es-ES', fr: 'fr-FR', it: 'it-IT', ru: 'ru-RU' };
 
     const CURRENCIES = [
-        { code: 'USD', symbol: '$', name: { en: 'US Dollar', bg: 'Щатски долар' } },
-        { code: 'EUR', symbol: '€', name: { en: 'Euro', bg: 'Евро' } },
-        { code: 'GBP', symbol: '£', name: { en: 'British Pound', bg: 'Британска лира' } },
-        { code: 'BGN', symbol: 'лв.', name: { en: 'Bulgarian Lev', bg: 'Български лев' } },
+        {
+            code: 'USD', symbol: '$',
+            name: { en: 'US Dollar', bg: 'Щатски долар', de: 'US-Dollar', es: 'Dólar estadounidense', fr: 'Dollar américain', it: 'Dollaro statunitense', ru: 'Доллар США' },
+        },
+        {
+            code: 'EUR', symbol: '€',
+            name: { en: 'Euro', bg: 'Евро', de: 'Euro', es: 'Euro', fr: 'Euro', it: 'Euro', ru: 'Евро' },
+        },
+        {
+            code: 'GBP', symbol: '£',
+            name: { en: 'British Pound', bg: 'Британска лира', de: 'Britisches Pfund', es: 'Libra esterlina', fr: 'Livre sterling', it: 'Sterlina britannica', ru: 'Фунт стерлингов' },
+        },
+        {
+            code: 'BGN', symbol: 'лв.',
+            name: { en: 'Bulgarian Lev', bg: 'Български лев', de: 'Bulgarischer Lew', es: 'Lev búlgaro', fr: 'Lev bulgare', it: 'Lev bulgaro', ru: 'Болгарский лев' },
+        },
     ];
 
     const SERIES = [
@@ -83,12 +180,28 @@
 
     /* ---------- Flags ---------- */
 
+    const FLAGS = {
+        bg: '<svg viewBox="0 0 24 16"><rect width="24" height="16" fill="#fff"/>' +
+            '<rect y="5.33" width="24" height="5.34" fill="#00966e"/>' +
+            '<rect y="10.67" width="24" height="5.33" fill="#d62612"/></svg>',
+        de: '<svg viewBox="0 0 24 16"><rect width="24" height="5.34" fill="#000"/>' +
+            '<rect y="5.33" width="24" height="5.34" fill="#dd0000"/>' +
+            '<rect y="10.67" width="24" height="5.33" fill="#ffce00"/></svg>',
+        es: '<svg viewBox="0 0 24 16"><rect width="24" height="16" fill="#aa151b"/>' +
+            '<rect y="4" width="24" height="8" fill="#f1bf00"/></svg>',
+        fr: '<svg viewBox="0 0 24 16"><rect width="8.02" height="16" fill="#0055a4"/>' +
+            '<rect x="8" width="8.02" height="16" fill="#fff"/>' +
+            '<rect x="16" width="8" height="16" fill="#ef4135"/></svg>',
+        it: '<svg viewBox="0 0 24 16"><rect width="8.02" height="16" fill="#009246"/>' +
+            '<rect x="8" width="8.02" height="16" fill="#fff"/>' +
+            '<rect x="16" width="8" height="16" fill="#ce2b37"/></svg>',
+        ru: '<svg viewBox="0 0 24 16"><rect width="24" height="5.34" fill="#fff"/>' +
+            '<rect y="5.33" width="24" height="5.34" fill="#0039a6"/>' +
+            '<rect y="10.67" width="24" height="5.33" fill="#d52b1e"/></svg>',
+    };
+
     function flagSvg(lang) {
-        if (lang === 'bg') {
-            return '<svg viewBox="0 0 24 16"><rect width="24" height="16" fill="#fff"/>' +
-                '<rect y="5.33" width="24" height="5.34" fill="#00966e"/>' +
-                '<rect y="10.67" width="24" height="5.33" fill="#d62612"/></svg>';
-        }
+        if (FLAGS[lang]) return FLAGS[lang];
         const h = 16 / 13;
         let stripes = '';
         for (let i = 0; i < 7; i++) {
