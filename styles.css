@@ -9,9 +9,6 @@
     --text: #e8ebf2;
     --text-label: #dde1ea;
     --muted: #8b94a7;
-    --bar-prospects: #6b7485;
-    --bar-leads: #8690a2;
-    --bar-customers: #c0c6d5;
     --track: #4d5568;
     --track-fill: #c3c8d5;
 }
@@ -264,7 +261,7 @@ body {
 
 .chart {
     position: relative;
-    height: 360px;
+    height: 440px;
     min-width: 0;
 }
 
@@ -273,38 +270,61 @@ body {
     overflow: visible;
 }
 
-.chart .grid line {
-    stroke: rgba(255, 255, 255, 0.09);
+.chart .tick-line {
+    stroke: rgba(255, 255, 255, 0.07);
+    stroke-dasharray: 2 4;
 }
 
-.chart .axis line,
-.chart .axis path {
-    stroke: rgba(255, 255, 255, 0.6);
-    stroke-width: 1;
-    fill: none;
+.chart .axis-line {
+    stroke: rgba(255, 255, 255, 0.16);
 }
 
-.chart .axis text,
-.chart .axis-title {
-    fill: #e8ebf2;
-    font-size: 9px;
+.chart .tick-label,
+.chart .caption {
+    fill: var(--muted);
+    font-size: 10px;
+    font-variant-numeric: tabular-nums;
+}
+
+.chart .caption {
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.chart .legend-label {
+    fill: var(--text-label);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.chart .month {
+    fill: var(--text-label);
+    font-size: 12px;
     font-weight: 600;
 }
 
-.chart .bar {
-    transition: filter 0.15s;
+.chart .value {
+    fill: var(--text);
+    font-size: 11px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
 }
 
-.chart .bar-prospects { fill: var(--bar-prospects); }
-.chart .bar-leads { fill: var(--bar-leads); }
-.chart .bar-customers { fill: var(--bar-customers); }
-
-.chart .row .hit {
+.chart .band {
     fill: transparent;
+    transition: fill 0.15s;
 }
 
-.chart .row:hover .bar {
-    filter: brightness(1.14);
+.chart .row:hover .band {
+    fill: rgba(255, 255, 255, 0.045);
+}
+
+.chart .bar {
+    transition: opacity 0.2s;
+}
+
+.chart:has(.row:hover) .row:not(:hover) .bar {
+    opacity: 0.35;
 }
 
 .chart.intro .bar {
@@ -321,40 +341,50 @@ body {
 .tooltip {
     position: absolute;
     z-index: 2;
-    padding: 5px 7px;
-    border: 1px solid #d3d8e2;
-    border-radius: 2px;
-    background: #161c2b;
-    color: #fff;
-    font-size: 11px;
-    line-height: 1.25;
+    min-width: 168px;
+    padding: 10px 13px 11px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 10px;
+    background: rgba(15, 20, 32, 0.94);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
+    color: var(--text);
+    font-size: 12px;
     white-space: nowrap;
     pointer-events: none;
     opacity: 0;
     transform: translateY(-50%);
-    transition: opacity 0.12s;
+    transition: opacity 0.15s;
 }
 
 .tooltip.visible {
     opacity: 1;
 }
 
-.tooltip::before {
-    content: '';
-    position: absolute;
-    top: 50%;
-    left: -5px;
-    margin-top: -4px;
-    border-style: solid;
-    border-width: 4px 5px 4px 0;
-    border-color: transparent #d3d8e2 transparent transparent;
+.tooltip-title {
+    margin-bottom: 8px;
+    font-size: 12px;
+    font-weight: 700;
 }
 
-.tooltip.flip::before {
-    left: auto;
-    right: -5px;
-    border-width: 4px 0 4px 5px;
-    border-color: transparent transparent transparent #d3d8e2;
+.tooltip-row {
+    display: grid;
+    grid-template-columns: 8px 1fr auto;
+    align-items: center;
+    gap: 9px;
+    padding: 3px 0;
+    color: var(--muted);
+}
+
+.tooltip-row i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.tooltip-row b {
+    color: var(--text);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
 }
 
 /* stats */
@@ -638,12 +668,13 @@ input[type="range"]:focus-visible::-moz-range-thumb {
         height: 260px;
     }
 
-    .chart .axis text {
-        font-size: 8px;
+    .chart .tick-label,
+    .chart .caption {
+        font-size: 9px;
     }
 
     .tooltip {
-        font-size: 10px;
+        font-size: 11px;
     }
 
     .rates {

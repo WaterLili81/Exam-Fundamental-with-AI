@@ -19,9 +19,8 @@
             customers: 'Customers',
             leadRate: 'Lead Response Rate',
             prospectRate: 'Prospect Response Rate',
-            months: 'Months',
             month: 'Month',
-            people: 'people',
+            count: 'Number of people',
         },
         bg: {
             language: 'Език',
@@ -35,9 +34,8 @@
             customers: 'Клиенти',
             leadRate: 'Процент отговори от потенциални клиенти',
             prospectRate: 'Процент отговори от контакти',
-            months: 'Месеци',
             month: 'Месец',
-            people: 'души',
+            count: 'Брой души',
         },
     };
 
@@ -55,7 +53,11 @@
         { code: 'BGN', symbol: 'лв.', name: { en: 'Bulgarian Lev', bg: 'Български лев' } },
     ];
 
-    const CHART = { margin: { top: 12, right: 16, bottom: 34, left: 48 }, pad: 0.1 };
+    const SERIES = [
+        { key: 'prospects', color: '#6b7485' },
+        { key: 'leads', color: '#8690a2' },
+        { key: 'customers', color: '#c0c6d5' },
+    ];
 
     const $ = (id) => document.getElementById(id);
     const els = {
@@ -132,15 +134,15 @@
         return Math.min(48, Math.max(1, Math.round(days / 30.4375)));
     }
 
-    function niceTicks(max) {
-        const raw = max / 6;
+    function niceScale(max) {
+        const raw = max / 5;
         const mag = Math.pow(10, Math.floor(Math.log10(raw)));
-        const res = raw / mag;
-        let step = res >= 5 ? 5 * mag : res >= 2 ? 2 * mag : mag;
-        step = Math.max(1, step);
+        const f = raw / mag;
+        const step = Math.max(1, Math.ceil((f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * mag));
+        const top = Math.ceil(max / step) * step;
         const ticks = [];
-        for (let v = 0; v <= max; v += step) ticks.push(v);
-        return ticks;
+        for (let v = 0; v <= top; v += step) ticks.push(v);
+        return { ticks, top };
     }
 
     /* ---------- Calculation ---------- */
@@ -216,48 +218,57 @@
         const height = host.clientHeight;
         if (!width || !height) return;
 
-        const { top, right, bottom, left } = CHART.margin;
+        const narrow = width < 480;
+        const left = narrow ? 52 : 84;
+        const right = narrow ? 36 : 52;
+        const top = 44;
+        const bottom = 42;
         const innerW = width - left - right;
         const innerH = height - top - bottom;
-        const max = Math.max(state.prospects, 1);
-        const n = state.months;
-        const step = innerH / (n - CHART.pad + 2 * CHART.pad);
-        const barH = step * (1 - CHART.pad);
-        const offset = top + CHART.pad * step;
-        const x = (v) => left + (v / max) * innerW;
+
         const data = monthData();
-        const people = width < 480 ? '' : ` ${t('people')}`;
+        const scale = niceScale(Math.max(state.prospects, 1));
+        const x = (v) => left + (v / scale.top) * innerW;
+        const rowH = innerH / data.length;
+        const barH = rowH * 0.7;
 
-        let grid = '';
-        let xAxis = '';
-        niceTicks(max).forEach((v) => {
-            const px = x(v).toFixed(2);
-            grid += `<line x1="${px}" x2="${px}" y1="${top}" y2="${top + innerH}"/>`;
-            xAxis += `<line x1="${px}" x2="${px}" y1="${top + innerH}" y2="${top + innerH + 5}"/>` +
-                `<text x="${px}" y="${top + innerH + 17}" text-anchor="middle">${v}${people}</text>`;
-        });
+        const grid = scale.ticks.map((v) => {
+            const px = x(v).toFixed(1);
+            return `<line class="tick-line" x1="${px}" x2="${px}" y1="${top}" y2="${top + innerH}"/>` +
+                `<text class="tick-label" x="${px}" y="${top + innerH + 16}" text-anchor="middle">${fmtInt(v)}</text>`;
+        }).join('');
 
-        let yAxis = '';
-        let rows = '';
-        data.forEach((d, i) => {
-            const y = offset + i * step;
-            const cy = (y + barH / 2).toFixed(2);
-            yAxis += `<line x1="${left - 5}" x2="${left}" y1="${cy}" y2="${cy}"/>` +
-                `<text x="${left - 9}" y="${cy}" text-anchor="end" dominant-baseline="central">${d.month}</text>`;
-            const bar = (cls, value) =>
-                `<rect class="bar bar-${cls}" x="${left}" y="${y.toFixed(2)}" width="${Math.max(0, x(value) - left).toFixed(2)}" height="${barH.toFixed(2)}" style="animation-delay:${i * 60}ms"/>`;
-            rows += `<g class="row" data-i="${i}">` +
-                `<rect class="hit" x="${left}" y="${(y - (step - barH) / 2).toFixed(2)}" width="${innerW}" height="${step.toFixed(2)}"/>` +
-                bar('prospects', d.prospects) + bar('leads', d.leads) + bar('customers', d.customers) + '</g>';
-        });
+        const legendY = 17;
+        let lx = left;
+        const legend = SERIES.map((s) => {
+            const label = t(s.key);
+            const item = `<circle cx="${lx + 4}" cy="${legendY}" r="4" fill="${s.color}"/>` +
+                `<text class="legend-label" x="${lx + 13}" y="${legendY}" dominant-baseline="central">${label}</text>`;
+            lx += label.length * 6.6 + 36;
+            return item;
+        }).join('');
 
-        const titleY = top + innerH / 2;
+        const rows = data.map((d, i) => {
+            const rowTop = top + i * rowH;
+            const y = rowTop + (rowH - barH) / 2;
+            const label = narrow ? `${t('month').charAt(0)}${d.month}` : `${t('month')} ${d.month}`;
+            const bars = SERIES.map((s) => {
+                const w = Math.max(3, x(d[s.key]) - left);
+                return `<rect class="bar" fill="${s.color}" x="${left}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${barH.toFixed(1)}" rx="4" style="animation-delay:${i * 70}ms"/>`;
+            }).join('') +
+                `<text class="value" x="${(x(d.prospects) + 8).toFixed(1)}" y="${(y + barH / 2).toFixed(1)}" dominant-baseline="central">${fmtInt(d.prospects)}</text>`;
+            return `<g class="row" data-i="${i}">` +
+                `<rect class="band" x="0" y="${rowTop.toFixed(1)}" width="${width}" height="${rowH.toFixed(1)}"/>` +
+                `<text class="month" x="${left - 14}" y="${(rowTop + rowH / 2).toFixed(1)}" text-anchor="end" dominant-baseline="central">${label}</text>` +
+                bars + '</g>';
+        }).join('');
+
         const svg = `<svg width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" aria-hidden="true">` +
+            `<g class="legend">${legend}</g>` +
             `<g class="grid">${grid}</g>` +
-            `<g class="axis"><line x1="${left}" x2="${left}" y1="${top}" y2="${top + innerH}"/>` +
-            `<line x1="${left}" x2="${left + innerW}" y1="${top + innerH}" y2="${top + innerH}"/>${yAxis}${xAxis}</g>` +
-            `<text class="axis-title" transform="translate(${left - 30} ${titleY}) rotate(-90)" text-anchor="middle">${t('months')}</text>` +
-            `<g class="bars">${rows}</g></svg>`;
+            `<line class="axis-line" x1="${left}" x2="${left}" y1="${top}" y2="${top + innerH}"/>` +
+            `<text class="caption" x="${(left + innerW / 2).toFixed(1)}" y="${height - 6}" text-anchor="middle">${t('count')}</text>` +
+            `<g class="rows">${rows}</g></svg>`;
 
         const old = host.querySelector('svg');
         if (old) old.remove();
@@ -278,16 +289,17 @@
 
         const d = monthData()[+row.dataset.i];
         const tip = els.tooltip;
-        tip.innerHTML = `${t('month')} #${d.month}<br>${t('prospects')}: ${d.prospects}<br>` +
-            `${t('leads')}: ${d.leads}<br>${t('customers')}: ${d.customers}`;
+        tip.innerHTML = `<div class="tooltip-title">${t('month')} ${d.month}</div>` +
+            SERIES.map((s) =>
+                `<div class="tooltip-row"><i style="background:${s.color}"></i><span>${t(s.key)}</span><b>${fmtInt(d[s.key])}</b></div>`
+            ).join('');
 
         const box = els.chart.getBoundingClientRect();
+        const band = row.querySelector('.band').getBoundingClientRect();
         const px = event.clientX - box.left;
-        const py = event.clientY - box.top;
-        const flip = px + 14 + tip.offsetWidth > box.width;
-        tip.classList.toggle('flip', flip);
-        tip.style.left = `${flip ? px - 14 - tip.offsetWidth : px + 14}px`;
-        tip.style.top = `${py}px`;
+        const flip = px + 18 + tip.offsetWidth > box.width;
+        tip.style.left = `${flip ? px - 18 - tip.offsetWidth : px + 18}px`;
+        tip.style.top = `${band.top + band.height / 2 - box.top}px`;
         tip.classList.add('visible');
     }
 
