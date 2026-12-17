@@ -340,63 +340,49 @@ body {
 .tooltip {
     position: absolute;
     z-index: 2;
-    min-width: 230px;
-    padding: 12px 14px;
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    border-radius: 14px;
-    background: rgba(22, 28, 43, 0.88);
-    backdrop-filter: blur(12px);
-    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.4);
+    min-width: 168px;
+    padding: 10px 13px 11px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 10px;
+    background: rgba(15, 20, 32, 0.94);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
     color: var(--text);
     font-size: 12px;
     white-space: nowrap;
     pointer-events: none;
     opacity: 0;
     transform: translateY(-50%);
-    transition: opacity 0.15s, left 0.18s cubic-bezier(0.2, 0.7, 0.2, 1), top 0.18s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition: opacity 0.15s;
 }
 
 .tooltip.visible {
     opacity: 1;
 }
 
-.tooltip-head {
-    padding-bottom: 8px;
-    margin-bottom: 4px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.8px;
-    text-transform: uppercase;
-    color: var(--muted);
+.tooltip-title {
+    margin-bottom: 8px;
+    font-size: 12px;
+    font-weight: 700;
 }
 
 .tooltip-row {
     display: grid;
-    grid-template-columns: 10px 1fr auto 52px;
+    grid-template-columns: 8px 1fr auto;
     align-items: center;
-    gap: 10px;
-    padding: 6px 0;
-    color: var(--text-label);
+    gap: 9px;
+    padding: 3px 0;
+    color: var(--muted);
 }
 
 .tooltip-row i {
-    width: 10px;
-    height: 10px;
-    border-radius: 3px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
 }
 
 .tooltip-row b {
     color: var(--text);
     font-weight: 700;
-    font-variant-numeric: tabular-nums;
-}
-
-.tooltip-row em {
-    font-style: normal;
-    text-align: right;
-    font-size: 11px;
-    color: var(--muted);
     font-variant-numeric: tabular-nums;
 }
 

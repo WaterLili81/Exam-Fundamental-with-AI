@@ -402,11 +402,10 @@
         if (!row) return hideTooltip();
 
         const d = monthData()[+row.dataset.i];
-        const share = (v) => fmtPct(d.prospects ? (v / d.prospects) * 100 : 0);
         const tip = els.tooltip;
-        tip.innerHTML = `<div class="tooltip-head">${t('month')} ${d.month}</div>` +
+        tip.innerHTML = `<div class="tooltip-title">${t('month')} ${d.month}</div>` +
             SERIES.map((s) =>
-                `<div class="tooltip-row"><i style="background:${s.color}"></i><span>${t(s.key)}</span><b>${fmtInt(d[s.key])}</b><em>${share(d[s.key])}</em></div>`
+                `<div class="tooltip-row"><i style="background:${s.color}"></i><span>${t(s.key)}</span><b>${fmtInt(d[s.key])}</b></div>`
             ).join('');
 
         const box = els.chart.getBoundingClientRect();
