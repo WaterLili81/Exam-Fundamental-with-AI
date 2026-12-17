@@ -282,13 +282,14 @@
     /* ---------- Rendering: stats ---------- */
 
     function setSliderVisuals() {
-        [els.leadRate, els.prospectRate].forEach((input) => {
+        [[els.leadRate, els.leadRateValue], [els.prospectRate, els.prospectRateValue]].forEach(([input, bubble]) => {
             const min = +input.min;
             const max = +input.max;
-            input.style.setProperty('--r', ((input.value - min) / (max - min)).toFixed(4));
+            const ratio = ((input.value - min) / (max - min)).toFixed(4);
+            input.style.setProperty('--r', ratio);
+            bubble.style.left = `calc(11px + (100% - 22px) * ${ratio})`;
+            bubble.textContent = `${num(input.value).toFixed(2)}%`;
         });
-        els.leadRateValue.textContent = `${num(els.leadRate.value).toFixed(2)}%`;
-        els.prospectRateValue.textContent = `${num(els.prospectRate.value).toFixed(2)}%`;
     }
 
     function renderStats() {
