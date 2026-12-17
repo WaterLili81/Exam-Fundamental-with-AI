@@ -2,7 +2,7 @@
     color-scheme: dark;
     --bg-top: #1c2334;
     --bg-bottom: #151b29;
-    --panel-border: rgba(255, 255, 255, 0.07);
+    --panel-border: rgba(255, 255, 255, 0.24);
     --field-bg: #273042;
     --field-border: #38425a;
     --field-border-hover: #4b5772;
@@ -55,10 +55,10 @@ body {
 }
 
 .panel {
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.02));
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.085), rgba(255, 255, 255, 0.04));
     border: 1px solid var(--panel-border);
     border-radius: 18px;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 16px 40px rgba(0, 0, 0, 0.28);
 }
 
 /* ---------- Brand ---------- */
@@ -396,8 +396,9 @@ body {
 
 .stat {
     padding: 15px 16px 17px 15px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
     border-radius: 12px;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 6px 18px rgba(0, 0, 0, 0.2);
     --ink: #161c2b;
     --bar-track: rgba(22, 28, 43, 0.38);
     --bar-fill: #fff;
